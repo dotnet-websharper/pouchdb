@@ -199,7 +199,7 @@ module Client =
         withDb (fun database ->
             let text =
                 if noteText.Value.Trim() = "" then
-                    "Note at " + string (Date.Now() |> int)
+                    "Note at " + string (Date.Now())
                 else
                     noteText.Value
             fireP (promise {
@@ -211,7 +211,7 @@ module Client =
 
     let addThree () =
         withDb (fun database ->
-            let stamp = string (Date.Now() |> int)
+            let stamp = string (Date.Now())
             let batch =
                 [| 1; 2; 3 |]
                 |> Array.map (fun i ->
